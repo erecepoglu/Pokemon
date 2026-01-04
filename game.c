@@ -125,7 +125,7 @@ void gameRound(Player *player1, Player *player2) {
         player2->currentIndex = newIndex;
     }
 
-    // Apply Logic
+    
     applyDamage(player1, player2, p1Choice, p1MoveIndex, p2Choice, p2MoveIndex);
 
     handleFaintedPokemon(player1);
