@@ -29,7 +29,8 @@ void assignRandomPokemon(Player *player, Pokemon pokemons[], int used[]) {
         used[index] = 1;
         player->pokemons[i] = pokemons[index];
     }
-    player->currentIndex = 0;
+    // Per requirement 2.2.2: "currentIndex should be initialized as 1"
+    player->currentIndex = 1; 
 }
 
 void assignRandomMoves(Pokemon *pokemon, Move moves[]) {
