@@ -3,11 +3,11 @@
 
 #include "structs.h"
 
-void initialize(Type types[], Move moves[], Pokemon pokemons[],
+void initialize(Type types[], Move moves[], Pokemon pokemon_list[],
                 Player *player1, Player *player2);
 void initializeTypes(Type types[]);
 void initializeMoves(Move moves[], Type types[]);
-void initializePokemons(Pokemon pokemons[], Move moves[], Type types[]);
+void initializePokemons(Pokemon pokemon_list[], Move moves[], Type types[]);
 
 void game(Player *player1, Player *player2);
 void gameRound(Player *player1, Player *player2);
@@ -21,7 +21,7 @@ int isAlive(Player *player);
 void updateCurrentIndex(Player *player);
 
 Type* findTypeByName(Type types[], const char *name);
-void assignRandomPokemon(Player *player, Pokemon pokemons[], int used[]);
+void assignRandomPokemon(Player *player, Pokemon pokemon_list[], int used[]);
 void assignRandomMoves(Pokemon *pokemon, Move moves[]);
 
 int getPlayerAction(Player *player);

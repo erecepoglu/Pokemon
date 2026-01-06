@@ -2,10 +2,6 @@
 #include <stdlib.h>
 #include <time.h>
 #include "functions.h"
-/*
- *   gcc -Wall -Werror -Wextra *.c -o project
- *   ./project
- */
 
 int main(void) {
 
@@ -13,10 +9,10 @@ int main(void) {
 
     Type types[18];
     Move moves[486];
-    Pokemon pokemons[1015];
+    Pokemon pokemon_list[1015];
     Player player1, player2;
 
-    initialize(types, moves, pokemons, &player1, &player2);
+    initialize(types, moves, pokemon_list, &player1, &player2);
 
     game(&player1, &player2);
 

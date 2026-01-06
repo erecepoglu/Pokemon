@@ -19,7 +19,7 @@ static void initializeNoneType(Type *type) {
     }
 }
 
-void assignRandomPokemon(Player *player, Pokemon pokemons[], int used[]) {
+void assignRandomPokemon(Player *player, Pokemon pokemon_list[], int used[]) {
     for (int i = 0; i < POKEMON_PER_PLAYER; i++) {
         int index;
         do {
@@ -27,7 +27,7 @@ void assignRandomPokemon(Player *player, Pokemon pokemons[], int used[]) {
         } while (used[index]);
 
         used[index] = 1;
-        player->pokemons[i] = pokemons[index];
+        player->pokemon_list[i] = pokemon_list[index];
     }
     // Per requirement 2.2.2: "currentIndex should be initialized as 1"
     player->currentIndex = 1; 
@@ -56,18 +56,18 @@ static FILE* openFileOrExit(const char *filename, const char *mode) {
     return file;
 }
 
-void initialize(Type types[], Move moves[], Pokemon pokemons[],
+void initialize(Type types[], Move moves[], Pokemon pokemon_list[],
                 Player *player1, Player *player2) {
     initializeTypes(types);
     initializeMoves(moves, types);
-    initializePokemons(pokemons, moves, types);
+    initializePokemons(pokemon_list, moves, types);
 
     strcpy(player1->name, "Player 1");
     strcpy(player2->name, "Player 2");
 
     int used[NUM_POKEMON] = {0};
-    assignRandomPokemon(player1, pokemons, used);
-    assignRandomPokemon(player2, pokemons, used);
+    assignRandomPokemon(player1, pokemon_list, used);
+    assignRandomPokemon(player2, pokemon_list, used);
 }
 
 void initializeTypes(Type types[]) {
@@ -118,7 +118,7 @@ void initializeMoves(Move moves[], Type types[]) {
     fclose(file);
 }
 
-void initializePokemons(Pokemon pokemons[], Move moves[], Type types[]) {
+void initializePokemons(Pokemon pokemon_list[], Move moves[], Type types[]) {
     FILE *file = openFileOrExit("pokemon.txt", "r");
 
     for (int i = 0; i < NUM_POKEMON; i++) {
@@ -128,30 +128,30 @@ void initializePokemons(Pokemon pokemons[], Move moves[], Type types[]) {
         fscanf(file, "%s %s %s %f %f %f %f %f %f\n",
                name, type1, type2, &maxHP, &attack, &defense, &spAtk, &spDef, &speed);
 
-        strcpy(pokemons[i].name, name);
-        pokemons[i].maxHP = maxHP;
-        pokemons[i].currentHP = maxHP;
-        pokemons[i].attack = attack;
-        pokemons[i].defense = defense;
-        pokemons[i].spAtk = spAtk;
-        pokemons[i].spDef = spDef;
-        pokemons[i].speed = speed;
+        strcpy(pokemon_list[i].name, name);
+        pokemon_list[i].maxHP = maxHP;
+        pokemon_list[i].currentHP = maxHP;
+        pokemon_list[i].attack = attack;
+        pokemon_list[i].defense = defense;
+        pokemon_list[i].spAtk = spAtk;
+        pokemon_list[i].spDef = spDef;
+        pokemon_list[i].speed = speed;
 
         Type *foundType1 = findTypeByName(types, type1);
         if (foundType1 != NULL) {
-            pokemons[i].types[0] = *foundType1;
+            pokemon_list[i].types[0] = *foundType1;
         }
 
         if (strcmp(type2, "-") == 0) {
-            initializeNoneType(&pokemons[i].types[1]);
+            initializeNoneType(&pokemon_list[i].types[1]);
         } else {
             Type *foundType2 = findTypeByName(types, type2);
             if (foundType2 != NULL) {
-                pokemons[i].types[1] = *foundType2;
+                pokemon_list[i].types[1] = *foundType2;
             }
         }
 
-        assignRandomMoves(&pokemons[i], moves);
+        assignRandomMoves(&pokemon_list[i], moves);
     }
     fclose(file);
 }

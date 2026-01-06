@@ -46,7 +46,7 @@ typedef struct {
 
 typedef struct {
     char name[MAX_NAME_LENGTH];
-    Pokemon pokemons[POKEMON_PER_PLAYER];
+    Pokemon pokemon_list[POKEMON_PER_PLAYER];
     int currentIndex;
 } Player;
 
